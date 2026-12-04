@@ -1,0 +1,40 @@
+{
+  "assignment": "ML-07",
+  "lane": "Lane 2 - Content Refresh & Opportunity Prioritization",
+  "rule_name": "visible_low_ctr_opportunity_v1",
+  "formula": "log1p(impressions_90d) * (0.25 - ctr) * ((21 - avg_position) / 20) if (impressions_90d >= 500 & 0 < avg_position <= 20 & ctr < 0.25) else 0",
+  "feature_inputs": [
+    "impressions_90d",
+    "avg_position",
+    "ctr"
+  ],
+  "active_reason_code": "visible_low_ctr_opportunity",
+  "active_action_label": "refresh_and_review_ctr",
+  "signal_verdicts": {
+    "signal_1_staleness_freshness_tier": "MIXED",
+    "signal_2_ctr_vs_position_visible_pages": "CONFIRMED"
+  },
+  "dataset_rows": 30000,
+  "eligible_rows": 6696,
+  "eligible_share": 0.2232,
+  "full_slice_base_rate": 0.5421,
+  "full_slice_metrics": {
+    "precision_at_10": 0.6,
+    "precision_at_20": 0.6,
+    "precision_at_50": 0.74,
+    "precision_at_100": 0.8
+  },
+  "client_holdout_split": {
+    "seed": 42,
+    "holdout_clients": 6,
+    "holdout_rows": 2325,
+    "holdout_base_rate": 0.391,
+    "holdout_metrics": {
+      "precision_at_10": 0.9,
+      "precision_at_20": 0.75,
+      "precision_at_50": 0.7,
+      "precision_at_100": 0.64
+    }
+  },
+  "top_10_precision": 0.6
+}
