@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amey Dongre — Applied Search Intelligence &amp; ML</title>
+  <meta name="description" content="I build decision-support ranking models that turn noisy search telemetry into prioritized content refresh queues for enterprise teams.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8F9FA;
+      --ink: #111215;
+      --structure: #2B2F38;
+      --accent: #0D52D6;
+      --rule: rgba(43, 47, 56, 0.14);
+      --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::selection {
+      background-color: rgba(13, 82, 214, 0.15);
+      color: var(--ink);
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 5vw, 4rem);
+      max-width: 72rem;
+      margin-inline: auto;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: rgba(13, 82, 214, 0.45);
+      text-underline-offset: 0.24em;
+      text-decoration-thickness: 1.5px;
+      transition: color 150ms ease-out, text-decoration-color 150ms ease-out;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .brand svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--structure);
+    }
+
+    main {
+      padding-block: clamp(4rem, 12vh, 8rem);
+      max-width: 65ch;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-wrap: balance;
+      margin-bottom: 1.5rem;
+    }
+
+    .claim {
+      font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+      line-height: 1.55;
+      color: var(--structure);
+      text-wrap: pretty;
+      margin-bottom: 2.5rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.15rem;
+      background-color: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: background-color 150ms ease-out, transform 150ms ease-out;
+    }
+
+    .primary-link:hover {
+      background-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .primary-link:active {
+      transform: scale(0.97);
+    }
+
+    footer {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.875rem;
+      color: var(--structure);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      margin-right: 0.45rem;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#111215"/>
+        <path d="M18 46 L26 18 L34 46 M20.5 37 L31.5 37" stroke="#F8F9FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M36 18 L43 18 C48.5 18 52 22 52 32 C52 42 48.5 46 43 46 L36 46 Z" stroke="#F8F9FA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="43" cy="32" r="3" fill="#0D52D6"/>
+      </svg>
+      <span>AMEY DONGRE</span>
+    </a>
+    <a class="nav-link" href="https://github.com/ameydongre10/flyrank-ml-internship" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </header>
+
+  <main>
+    <h1>Amey Dongre</h1>
+    <p class="claim">I build decision-support ranking models that turn noisy search telemetry into prioritized content refresh queues for enterprise teams.</p>
+    <div class="actions">
+      <a class="primary-link" href="https://github.com/ameydongre10/flyrank-ml-internship" target="_blank" rel="noopener noreferrer">
+        <span>View Capstone Repository</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="https://github.com/ameydongre10/flyrank-ml-internship/blob/main/work/notebooks/w04_baseline_score.ipynb" target="_blank" rel="noopener noreferrer">Baseline Score Notebook (ML-07)</a>
+    </div>
+  </main>
+
+  <footer>
+    <span><span class="status-dot" aria-hidden="true"></span>Empty but Live · Week 04 Scaffold (GitHub Pages)</span>
+    <span>Lane 2 — Content Refresh Priority Scoring</span>
+  </footer>
+</body>
+</html>
